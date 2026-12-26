@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nepali-patro-apphub.vercel.app/sitemap.xml

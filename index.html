@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nepali Patro — Nepali Calendar, Today’s BS Date &amp; Date Converter</title>
+<meta name="description" content="Nepali Patro by APP HUB: see today’s Nepali date, browse the full Bikram Sambat calendar, convert BS to AD and AD to BS, check fixed-date holidays and save personal notes. Free, offline and mobile-friendly.">
+<meta name="keywords" content="Nepali Patro, नेपाली पात्रो, Nepali calendar, today Nepali date, आजको मिति, BS to AD converter, AD to BS converter, Bikram Sambat calendar, Nepali date today">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#7f1d1d">
+<link rel="canonical" href="https://nepali-patro-apphub.vercel.app/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nepali Patro by APP HUB">
+<meta property="og:title" content="Nepali Patro — Nepali Calendar, Today’s BS Date &amp; Date Converter">
+<meta property="og:description" content="Today’s Nepali date, full BS calendar, BS ↔ AD converter, fixed-date holidays and personal date notes. Free and offline.">
+<meta property="og:url" content="https://nepali-patro-apphub.vercel.app/">
+<meta property="og:image" content="https://nepali-patro-apphub.vercel.app/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nepali Patro — Nepali Calendar &amp; Date Converter">
+<meta name="twitter:description" content="Today’s Nepali date, full Bikram Sambat calendar and BS ↔ AD converter. Free, offline, by APP HUB.">
+<meta name="twitter:image" content="https://nepali-patro-apphub.vercel.app/icon-512.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nepali Patro","alternateName":"नेपाली पात्रो","url":"https://nepali-patro-apphub.vercel.app/","description":"Nepali Patro by APP HUB shows today’s Nepali date, a full Bikram Sambat calendar, BS to AD and AD to BS conversion, fixed-date holidays and personal date notes.","applicationCategory":"UtilitiesApplication","operatingSystem":"Android, Web","offers":{"@type":"Offer","price":"0","priceCurrency":"NPR"},"inLanguage":["en","ne"],"publisher":{"@type":"Organization","name":"APP HUB","url":"https://apphub-nepal.vercel.app/"},"downloadUrl":"https://nepali-patro-apphub.vercel.app/nepali-patro.apk"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is today’s Nepali date?","acceptedAnswer":{"@type":"Answer","text":"Nepali Patro calculates today’s Bikram Sambat date from your device date and updates automatically at midnight."}},{"@type":"Question","name":"Can Nepali Patro convert BS to AD and AD to BS?","acceptedAnswer":{"@type":"Answer","text":"Yes. It converts dates between Bikram Sambat and the Gregorian calendar for 2000–2090 BS."}},{"@type":"Question","name":"Does Nepali Patro work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. After the first load, the calendar, converter and saved personal notes work offline on the web app and Android APK."}}]}
+</script>
+</head>
+<body>
+<header>
+  <div class="logo" role="img" aria-label="Nepali Patro logo showing today’s Bikram Sambat date">
+    <div class="logoHead">पात्रो</div>
+    <div id="logoDay" class="logoDay">…</div>
+    <div id="logoMonthYear" class="logoMonthYear">…</div>
+  </div>
+  <div class="brand">
+    <h1>Nepali Patro</h1>
+    <p>नेपाली पात्रो · by APP HUB</p>
+  </div>
+  <button id="installBtn" hidden>Install</button>
+</header>
+
+<main>
+  <section class="card today" aria-live="polite">
+    <div class="todayTop"><span class="liveDot"></span> Today · आजको मिति <span class="autoBadge">Auto-updates daily</span></div>
+    <div class="calPicture" role="img" aria-label="Today’s Nepali calendar date">
+      <div class="calPicHead"><span id="picMonthNe">…</span><span id="picYearNe"></span></div>
+      <div id="picDayNe" class="calPicDay">…</div>
+      <div id="picWeekday" class="calPicWeek"></div>
+    </div>
+    <div id="todayBs" class="bigBs">…</div>
+    <div id="todayBsNe" class="bigNe"></div>
+    <div id="todayAd" class="todayAd"></div>
+    <div class="row wrap center">
+      <button id="copyToday" class="primary">Copy today’s date</button>
+      <button id="shareToday">Share</button>
+      <a id="apkBtn" class="buttonLink" href="nepali-patro.apk" download>Download APK</a>
+    </div>
+    <p class="hint">Calculated from your device date and refreshed automatically at midnight. No fixed or outdated date is stored in the app.</p>
+  </section>
+
+  <nav class="chips" aria-label="Nepali Patro sections">
+    <a href="#calendar">Calendar</a><a href="#converter">Converter</a><a href="#notes">My notes</a><a href="#holidays">Holidays</a><a href="#about">About</a>
+  </nav>
+
+  <section class="card" id="calendar">
+    <h2>Nepali calendar · नेपाली पात्रो</h2>
+    <div class="row calNav">
+      <button id="prevMonth" aria-label="Previous month">‹</button>
+      <div id="calTitle" class="grow"></div>
+      <button id="nextMonth" aria-label="Next month">›</button>
+    </div>
+    <div class="row jumpRow">
+      <label class="grow">BS year<select id="jumpYear"></select></label>
+      <label class="grow">BS month<select id="jumpMonth"></select></label>
+      <button id="calToday">Today</button>
+    </div>
+    <div id="calGrid" class="calGrid"></div>
+    <p class="hint">Large number = BS day · small number = AD day. <span class="satText">Saturday (शनिबार)</span> is red. A dot means you saved a note. Tap any day for details.</p>
+    <div id="calPicked" class="result"></div>
+    <div class="row wrap">
+      <button id="copyPicked">Copy selected date</button>
+      <button id="noteForPicked" class="primary">Add note for this date</button>
+    </div>
+  </section>
+
+  <section class="card" id="converter">
+    <h2>Date converter · मिति रूपान्तरण</h2>
+    <h3>AD → BS (English to Nepali)</h3>
+    <label>AD date<input id="adInput" type="date"></label>
+    <div id="adResult" class="result"></div>
+    <button id="copyAd">Copy result</button>
+
+    <h3>BS → AD (Nepali to English)</h3>
+    <div class="row">
+      <label class="grow">Year (वर्ष)<select id="bsYear"></select></label>
+      <label class="grow">Month (महिना)<select id="bsMonth"></select></label>
+      <label class="grow">Day (गते)<select id="bsDay"></select></label>
+    </div>
+    <div id="bsResult" class="result"></div>
+    <button id="copyBs">Copy result</button>
+    <p class="hint">Supported range: 2000–2090 BS. Far-future years are calendar projections and may change if the official calendar is revised.</p>
+  </section>
+
+  <section class="card" id="notes">
+    <h2>My date notes · मेरा नोटहरू</h2>
+    <p class="hint">Save birthdays, appointments, payment dates or personal reminders. Notes stay on this device and work offline.</p>
+    <div id="noteDateLabel" class="result"></div>
+    <label>Title<input id="noteTitle" maxlength="80" placeholder="Example: Pay rent"></label>
+    <label>Note<textarea id="noteBody" maxlength="500" rows="3" placeholder="Optional details"></textarea></label>
+    <div class="row wrap">
+      <button id="saveNote" class="primary">Save note</button>
+      <button id="exportNotes">Export backup</button>
+      <label class="fileButton">Import backup<input id="importNotes" type="file" accept="application/json,.json" hidden></label>
+    </div>
+    <h3>Upcoming notes</h3>
+    <div id="notesList"></div>
+  </section>
+
+  <section class="card" id="holidays">
+    <h2>Fixed-date holidays · <span id="festYear"></span> BS</h2>
+    <div id="festList"></div>
+    <p class="hint">Fixed-date observances only. Dashain, Tihar, Teej and other lunar festivals are not guessed here; check the official government holiday notice for those dates.</p>
+  </section>
+
+  <section class="card seoCopy" id="about">
+    <h2>About Nepali Patro</h2>
+    <p><strong>Nepali Patro by APP HUB</strong> is a free Nepali calendar for checking today’s Bikram Sambat date, browsing every BS month, converting Nepali dates to English dates and English dates to Nepali dates, and saving personal notes for important days.</p>
+    <p>It is built for fast mobile use in Nepal and for Nepalis abroad. The calendar supports 2000–2090 BS, marks Saturdays, shows the matching AD day in every calendar cell, and continues to work offline after the first load.</p>
+    <h3>Frequently asked questions</h3>
+    <p><strong>What is today’s Nepali date?</strong><br>The today card and logo calculate the current BS date from your device and update automatically at midnight.</p>
+    <p><strong>Can I convert BS to AD and AD to BS?</strong><br>Yes. Use the converter above for both directions.</p>
+    <p><strong>Is this the official government patro?</strong><br>No. This is an independent APP HUB utility. For legal, official or lunar-festival dates, confirm with the relevant official notice.</p>
+  </section>
+
+  <footer>
+    <p>Nepali Patro v1.0 · Free · Offline · No ads · No login · Made in Nepal 🇳🇵</p>
+    <p>Independent APP HUB app; not affiliated with any other calendar publisher. Calendar month-length data: open-source <i>nepali-date-converter</i> table (MIT licence).</p>
+    <p><a href="https://apphub-nepal.vercel.app/">More free apps from APP HUB</a></p>
+  </footer>
+</main>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
